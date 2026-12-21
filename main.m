@@ -1,7 +1,7 @@
 clear; clc; close all; addpath('src')
 if ~exist('figures', 'dir'), mkdir('figures'); end
 % Initial conditions
-L = 1; a = 0.01; T = 5; N = 1001; dt_list = [0.2, 0.1, 0.05, 0.025];
+L = 1; a = 0.01; T = 5; N = 10001; dt_list = [0.2, 0.1, 0.05, 0.025];
 % Error and time matrix
 err_be    = zeros(size(dt_list));
 err_cn    = zeros(size(dt_list));
@@ -24,7 +24,7 @@ figure;
 loglog(dt_list, err_be, "b-s", LineWidth=1.5); hold on
 loglog(dt_list, err_cn, "r--^", LineWidth=1.5);
 grid on;
-title("Temporal Convergence (N = 1001)");
+title("Temporal Convergence (N = 10001)");
 xlabel("Time step dt"); ylabel("Maximum error");
 legend("Backward Euler", "Crank-Nicolson");
 exportgraphics(gcf, 'figures/temporal_convergence.png', Resolution=300);

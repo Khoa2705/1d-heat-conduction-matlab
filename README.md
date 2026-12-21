@@ -5,7 +5,7 @@ Implement numerical methods and comparative analysis of three finite-difference 
 ## Implemented Methods
 * **FTCS (Forward-Time Central-Space):** Uses an explicit scheme, which is the fastest per step but only stable when $r = \frac{\alpha \Delta t}{\Delta x^2} \le 0.5$.
 * **Backward Euler:** Implicit scheme using sparse tridiagonal matrices (`spdiags`) to optimize efficiency, stable for every change of ${\Delta t}$. (p = 1.00)
-* **Crank-Nicolson:** Implicit scheme, stable for every change of ${\Delta t}$ with second-order time accuracy ( p = 2.25)
+* **Crank-Nicolson:** Implicit scheme, stable for every change of ${\Delta t}$ with second-order time accuracy ( p = 2.01)
 
 ## Project Structure
 ```text
@@ -45,8 +45,6 @@ runtests('tests');
 
 ## Limitations
 
-## Limitations
-
 1. The problem is constrained to 1D.
 2. Uses Dirichlet boundary conditions (both ends of the rod are fixed at $0^\circ\text{C}$), so other boundary conditions are not covered.
-3. Restricted to a smooth initial condition ($u(x,0) = \sin(\pi x / L)$), so non-smooth cases (such as step functions) may not true.
+3. Restricted to a smooth initial condition ($u(x,0) = \sin(\pi x / L)$), so non-smooth cases (such as step functions) may not hold.
