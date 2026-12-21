@@ -39,7 +39,7 @@ runtests('tests');
 | ![2D Heatmap](figures/2Dheatmap_cn.png) | ![3D Surface](figures/3Dheatmap_cn.png) |
 
 ### Accuracy & Runtime Benchmarks
-| Maximum Error | Execution Time |
+| Temporal Convergence | Execution Time |
 | :---: | :---: |
 | ![Temporal Convergence](figures/temporal_convergence.png) | ![Execution Time](figures/runtime_comparison.png) |
 
