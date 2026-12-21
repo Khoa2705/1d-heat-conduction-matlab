@@ -41,7 +41,7 @@ runtests('tests');
 ### Accuracy & Runtime Benchmarks
 | Maximum Error | Execution Time |
 | :---: | :---: |
-| ![Maximum Error](figures/temporal_convergence.png) | ![Execution Time](figures/runtime_comparison.png) |
+| ![Temporal Convergence](figures/temporal_convergence.png) | ![Execution Time](figures/runtime_comparison.png) |
 
 ## Limitations
 
