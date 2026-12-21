@@ -3,9 +3,9 @@
 Implement numerical methods and comparative analysis of three finite-difference approaches for the 1D heat equation with Dirichlet boundary conditions ($u(0,t) = u(L,t) = 0$):
 
 ## Implemented Methods
-* **FTCS (Forward-Time Central-Space):** Uses an explicit scheme, condition for stability: $r = \frac{\alpha \Delta t}{\Delta x^2} \le 0.5$
-* **Backward Euler:** Implicit scheme using sparse tridiagonal matrices (`spdiags`) to optimize efficiency, stable for every change of ${\Delta t}$.
-* **Crank-Nicolson:** Implicit scheme, stable for every change of ${\Delta t}$ with second-order time accuracy.
+* **FTCS (Forward-Time Central-Space):** Uses an explicit scheme, which is the fastest per step but only stable when $r = \frac{\alpha \Delta t}{\Delta x^2} \le 0.5$.
+* **Backward Euler:** Implicit scheme using sparse tridiagonal matrices (`spdiags`) to optimize efficiency, stable for every change of ${\Delta t}$. (p = 1.00)
+* **Crank-Nicolson:** Implicit scheme, stable for every change of ${\Delta t}$ with second-order time accuracy ( p = 2.25)
 
 ## Project Structure
 ```text
@@ -41,4 +41,12 @@ runtests('tests');
 ### Accuracy & Runtime Benchmarks
 | Maximum Error | Execution Time |
 | :---: | :---: |
-| ![Maximum Error](figures/error_comparison.png) | ![Execution Time](figures/runtime_comparison.png) |
+| ![Maximum Error](figures/temporal_convergence.png) | ![Execution Time](figures/runtime_comparison.png) |
+
+## Limitations
+
+## Limitations
+
+1. The problem is constrained to 1D.
+2. Uses Dirichlet boundary conditions (both ends of the rod are fixed at $0^\circ\text{C}$), so other boundary conditions are not covered.
+3. Restricted to a smooth initial condition ($u(x,0) = \sin(\pi x / L)$), so non-smooth cases (such as step functions) may not true.
